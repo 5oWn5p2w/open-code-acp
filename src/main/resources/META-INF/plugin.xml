@@ -1,0 +1,33 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>cn.sarom.open-code-acp</id>
+    <name>OpenCode ACP</name>
+    <vendor url="https://github.com/sarom">OpenCode ACP</vendor>
+    <description><![CDATA[
+        JetBrains IDE plugin for OpenCode via Agent Client Protocol (ACP).<br>
+        <em>Connect your IDE to OpenCode AI coding assistant</em>
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Tool Window -->
+        <toolWindow id="OpenCode" 
+                    anchor="bottom" 
+                    factoryClass="cn.sarom.opencodeacp.OpenCodeToolWindowFactory"
+                    icon="AllIcons.General.Settings" />
+        
+        <!-- Settings -->
+        <applicationConfigurable instance="cn.sarom.opencodeacp.OpenCodeSettingsConfigurable"
+                                 displayName="OpenCode ACP" />
+    </extensions>
+
+    <actions>
+        <action id="OpenCode.ShowToolWindow" 
+                class="cn.sarom.opencodeacp.ShowOpenCodeToolWindow"
+                text="Show OpenCode" 
+                description="Show OpenCode chat panel">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
