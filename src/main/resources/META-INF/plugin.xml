@@ -1,33 +1,41 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
     <id>cn.sarom.open-code-acp</id>
-    <name>OpenCode ACP</name>
-    <vendor url="https://github.com/sarom">OpenCode ACP</vendor>
-    <description><![CDATA[
-        JetBrains IDE plugin for OpenCode via Agent Client Protocol (ACP).<br>
-        <em>Connect your IDE to OpenCode AI coding assistant</em>
-    ]]></description>
-    <depends>com.intellij.modules.platform</depends>
-    <depends>com.intellij.modules.lang</depends>
 
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>OpenCode ACP</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://github.com/5oWn5p2w/open-code-acp">sarom</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        IntelliJ IDEA plugin for OpenCode ACP - interact with AI coding assistant via GUI.
+    ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
     <extensions defaultExtensionNs="com.intellij">
-        <!-- Tool Window -->
-        <toolWindow id="OpenCode" 
-                    anchor="bottom" 
-                    factoryClass="cn.sarom.opencodeacp.OpenCodeToolWindowFactory"
-                    icon="AllIcons.General.Settings" />
-        
-        <!-- Settings -->
-        <applicationConfigurable instance="cn.sarom.opencodeacp.OpenCodeSettingsConfigurable"
-                                 displayName="OpenCode ACP" />
+        <toolWindow id="OpenCode ACP" anchor="right" factoryClass="cn.sarom.opencode.acp.ui.OpenCodeToolWindowFactory"/>
+        <applicationService serviceImplementation="cn.sarom.opencode.acp.SettingsState"/>
     </extensions>
 
     <actions>
-        <action id="OpenCode.ShowToolWindow" 
-                class="cn.sarom.opencodeacp.ShowOpenCodeToolWindow"
-                text="Show OpenCode" 
-                description="Show OpenCode chat panel">
+        <action id="cn.sarom.opencode.acp.OpenToolWindow" class="cn.sarom.opencode.acp.actions.OpenToolWindowAction"
+                text="OpenCode ACP" description="Open OpenCode ACP chat">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
         </action>
+        <action id="cn.sarom.opencode.acp.Settings" class="cn.sarom.opencode.acp.actions.SettingsAction" text="Settings"
+                description="OpenCode ACP Settings" icon="AllIcons.General.Settings"/>
+        <group id="cn.sarom.opencode.acp.ToolWindowActions">
+            <reference ref="cn.sarom.opencode.acp.Settings"/>
+        </group>
     </actions>
 </idea-plugin>
